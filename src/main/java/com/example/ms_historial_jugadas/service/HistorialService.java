@@ -33,18 +33,14 @@ public class HistorialService {
     }
 
     public List<Jugada> listarJugadas() {
-        return jugadaRepository.findAll();
+        return jugadaRepository.findAllByOrderByIdAsc();
     }
 
     public List<Jugada> listarJugadasJugador(Long jugadorId) {
-        return jugadaRepository.findByJugadorId(jugadorId);
+        return jugadaRepository.findByJugadorIdOrderByIdAsc(jugadorId);
     }
 
     public Jugada buscarPorId(Long id) {
         return jugadaRepository.findById(id).orElse(null);
-    }
-
-    public void eliminar(Long id) {
-        jugadaRepository.deleteById(id);
     }
 }

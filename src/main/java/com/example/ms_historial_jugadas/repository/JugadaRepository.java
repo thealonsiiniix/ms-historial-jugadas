@@ -7,5 +7,7 @@ import java.util.List;
 
 public interface JugadaRepository extends JpaRepository<Jugada, Long> {
 
-    List<Jugada> findByJugadorId(Long jugadorId);
+    List<Jugada> findAllByOrderByIdAsc();
+
+    List<Jugada> findByJugadorIdOrderByIdAsc(Long jugadorId);
 }
