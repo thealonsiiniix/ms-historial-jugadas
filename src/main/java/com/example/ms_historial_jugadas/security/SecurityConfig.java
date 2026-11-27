@@ -21,7 +21,7 @@ public class SecurityConfig {
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         // /error permite que se vean los códigos 400 reales en vez de 401
-                        .requestMatchers("/error").permitAll()
+                        .requestMatchers("/error", "/health").permitAll()
                         .anyRequest().authenticated())
                 .exceptionHandling(e -> e.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
                 // El filtro se crea aquí (no como @Bean) para que no se registre dos veces.
